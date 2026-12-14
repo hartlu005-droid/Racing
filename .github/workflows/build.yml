@@ -25,9 +25,12 @@ jobs:
 
       - name: Fix build-tools
         run: |
-          cd $HOME/.buildozer/android/platform/android-sdk
-          yes | ./cmdline-tools/latest/bin/sdkmanager --licenses || true
-          ./cmdline-tools/latest/bin/sdkmanager "build-tools;34.0.0" || true
+        cd $HOME/.buildozer/android/platform/android-sdk
+        SDKM=$(find . -name sdkmanager -type f | head -n 1)
+        echo "sdkmanager found at: $SDKM"
+        yes | "$SDKM" --licenses > /dev/null || true
+        "$SDKM" --sdk_root="$PWD" "platform-tools" "build-tools;34.0.0" "platforms;android-34"
+
 
       - name: Build APK
         run: buildozer android debug
