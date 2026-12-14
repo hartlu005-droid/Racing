@@ -1,1 +1,15 @@
-[app]title = Гонки по трекуpackage.name = trackracingpackage.domain = org.vyacheslav.racingsource.dir = .source.include_exts = pyversion = 0.1requirements = python3,kivyorientation = portraitfullscreen = 1android.archs = arm64-v8aandroid.accept_sdk_license = Trueandroid.api = 33android.minapi = 21[buildozer]log_level = 2
+[app]
+title = Racing
+package.name = racing
+package.domain = org.hartlu005
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas
+version = 0.1
+requirements = python3,kivy
+orientation = landscape
+
+[buildozer]
+log_level = 2
+android.api = 34
+android.minapi = 24
+android.archs = arm64-v8a
